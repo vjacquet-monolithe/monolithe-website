@@ -1,7 +1,16 @@
 function normalizeHomeUrl() {
-  if (window.location.pathname !== "/index.html") return;
+  const normalizedPaths = new Map([
+    ["/index.html", "/"],
+    ["/en/index.html", "/en/"],
+  ]);
+  const normalizedPath = normalizedPaths.get(window.location.pathname);
+  if (!normalizedPath) return;
 
-  window.history.replaceState(null, "", `/${window.location.search}${window.location.hash}`);
+  window.history.replaceState(null, "", `${normalizedPath}${window.location.search}${window.location.hash}`);
+}
+
+function getInterfaceCopy(french, english) {
+  return document.documentElement.lang === "en" ? english : french;
 }
 
 function setActiveNav() {
@@ -228,7 +237,7 @@ function setupInquiryForm() {
       if (submitButton) {
         submitButton.disabled = true;
         submitButton.dataset.originalText = submitButton.dataset.originalText || submitButton.textContent;
-        submitButton.textContent = "Envoi en cours...";
+        submitButton.textContent = getInterfaceCopy("Envoi en cours...", "Sending...");
       }
 
       try {
@@ -245,7 +254,7 @@ function setupInquiryForm() {
         const result = await response.json();
 
         if (!response.ok || !result.success) {
-          throw new Error(result.message || "L'envoi du formulaire a échoué.");
+          throw new Error(result.message || getInterfaceCopy("L'envoi du formulaire a échoué.", "The form could not be submitted."));
         }
 
         if (output) {
@@ -256,7 +265,10 @@ function setupInquiryForm() {
       } catch (error) {
         const message = error instanceof Error && error.message
           ? error.message
-          : "L'envoi a échoué. Veuillez réessayer ou nous contacter directement par téléphone.";
+          : getInterfaceCopy(
+            "L'envoi a échoué. Veuillez réessayer ou nous contacter directement par téléphone.",
+            "Your message could not be sent. Please try again or contact us by phone.",
+          );
         window.alert(message);
       } finally {
         if (submitButton) {
@@ -469,7 +481,7 @@ function setupDeferredVideos() {
       iframe.width = "560";
       iframe.height = "315";
       iframe.src = src;
-      iframe.title = "Vidéo de présentation Monolithe";
+      iframe.title = getInterfaceCopy("Vidéo de présentation Monolithe", "Monolithe presentation video");
       iframe.setAttribute("frameborder", "0");
       iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
       iframe.setAttribute("allowfullscreen", "");
