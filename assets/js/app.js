@@ -618,7 +618,14 @@ function setupRevealAnimations() {
     }
   );
 
-  items.forEach((item) => observer.observe(item));
+  items.forEach((item) => {
+    // A long article may never fit enough of its height in the viewport.
+    if (item.classList.contains("article-shell")) {
+      window.requestAnimationFrame(() => item.classList.add("is-visible"));
+    } else {
+      observer.observe(item);
+    }
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {

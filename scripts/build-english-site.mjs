@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const assetVersion = "2026112102";
+const assetVersion = "2026122101";
 
 const sourcePages = [
   "news/montagne-4-saisons-equipements-diversification-stations-ski/index.html",
