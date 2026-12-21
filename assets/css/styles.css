@@ -2481,6 +2481,34 @@ textarea:focus-visible,
   transition: transform var(--transition-fast), opacity var(--transition-fast);
 }
 
+.article-shell:has(.equipment-comparison),
+.article-content:has(.equipment-comparison) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.equipment-comparison {
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.equipment-comparison table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.equipment-comparison :is(th, td) {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.equipment-comparison thead {
+  background: var(--footer-primary);
+  color: white;
+}
+
 .article-shell {
   display: grid;
   gap: 28px;
